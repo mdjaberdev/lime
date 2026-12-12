@@ -1,23 +1,18 @@
 import { Link } from "react-router-dom";
-
-import { FaTwitter } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { FaLinkedinIn } from "react-icons/fa";
-import { FaYoutube } from "react-icons/fa";
+import { FaTwitter, FaFacebook, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa6";
 
 import Container from "../Container";
 import Flex from "../Flex";
 import Images from "../Images";
-
 import footerLogo from "/src/assets/footerLogo.png";
 
 const Footer = () => {
   return (
-    <div className="pt-12 lg:pt-16 pb-6 bg-black">
+    <footer className="bg-black pt-12 pb-6 lg:pt-16">
       <Container>
         {/* Top Footer */}
-        <Flex className="flex-col md:flex-row md:flex-wrap lg:flex-nowrap items-center md:items-start justify-center lg:justify-between gap-10 lg:gap-0">
+        <Flex className="flex-col items-center justify-center gap-10 md:flex-row md:flex-wrap md:items-start lg:flex-nowrap lg:justify-between lg:gap-0">
           {/* Logo */}
           <div className="text-center lg:text-left">
             <Link to="/">
@@ -27,123 +22,182 @@ const Footer = () => {
 
           {/* Join Us */}
           <div className="text-center md:text-left">
-            <h4 className="text-[20px] text-white font-poppins mt-4">
+            <h4 className="font-poppins mt-4 text-[20px] text-white">
               Join Us
             </h4>
 
-            <ul className="text-sm text-[#939292] font-poppins mt-6 lg:mt-8">
+            <ul className="font-poppins mt-6 text-sm text-[#939292] lg:mt-8">
               <li className="pb-4">
-                <Link>Careers</Link>
+                <Link to="/why-Lime" className="transition hover:text-white">
+                  Careers
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Lime Times Blog</Link>
+                <Link to="/blog" className="transition hover:text-white">
+                  Lime Times Blog
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Press</Link>
+                <Link to="/about-Us" className="transition hover:text-white">
+                  Press
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Partners</Link>
+                <Link to="/advertise" className="transition hover:text-white">
+                  Partners
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* About */}
           <div className="text-center md:text-left">
-            <h4 className="text-[20px] text-white font-poppins mt-4">About</h4>
+            <h4 className="font-poppins mt-4 text-[20px] text-white">About</h4>
 
-            <ul className="text-sm text-[#939292] font-poppins mt-6 lg:mt-8">
+            <ul className="font-poppins mt-6 text-sm text-[#939292] lg:mt-8">
               <li className="pb-4">
-                <Link>Community</Link>
+                <Link to="/about-Us" className="transition hover:text-white">
+                  Community
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>E-Bike</Link>
+                <Link to="/vehicles" className="transition hover:text-white">
+                  E-Bike
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>E-Scooter</Link>
+                <Link to="/vehicles" className="transition hover:text-white">
+                  E-Scooter
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Sustainability</Link>
+                <Link to="/why-Lime" className="transition hover:text-white">
+                  Sustainability
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Innovation</Link>
+                <Link to="/vehicles" className="transition hover:text-white">
+                  Innovation
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Safety</Link>
+                <Link to="/help" className="transition hover:text-white">
+                  Safety
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Programs */}
           <div className="text-center md:text-left">
-            <h4 className="text-[20px] text-white font-poppins mt-4">
+            <h4 className="font-poppins mt-4 text-[20px] text-white">
               Programs
             </h4>
 
-            <ul className="text-sm text-[#939292] font-poppins mt-6 lg:mt-8">
+            <ul className="font-poppins mt-6 text-sm text-[#939292] lg:mt-8">
               <li className="pb-4">
-                <Link>Advertise</Link>
+                <Link to="/advertise" className="transition hover:text-white">
+                  Advertise
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Lime Access</Link>
+                <Link to="/why-Lime" className="transition hover:text-white">
+                  Lime Access
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Lime Hero</Link>
+                <Link to="/why-Lime" className="transition hover:text-white">
+                  Lime Hero
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Lime Assist</Link>
+                <Link to="/help" className="transition hover:text-white">
+                  Lime Assist
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Insurance</Link>
+                <Link to="/help" className="transition hover:text-white">
+                  Insurance
+                </Link>
               </li>
               <li className="pb-4">
-                <Link>Our Cities</Link>
+                <Link to="/locations" className="transition hover:text-white">
+                  Our Cities
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact & Social */}
           <div className="text-center md:text-left">
-            <ul className="text-sm text-[#939292] font-poppins mt-6">
+            <ul className="font-poppins mt-6 text-sm text-[#939292]">
               <li className="pb-5">
-                <Link>Find Location</Link>
+                <Link to="/locations" className="transition hover:text-white">
+                  Find Location
+                </Link>
               </li>
               <li className="pb-5">
-                <Link>Get Help</Link>
+                <Link to="/help" className="transition hover:text-white">
+                  Get Help
+                </Link>
               </li>
               <li>
-                <Link>Sitemap</Link>
+                <Link to="/about-Us" className="transition hover:text-white">
+                  Sitemap
+                </Link>
               </li>
             </ul>
 
-            <div className="flex justify-center md:justify-start flex-wrap gap-3 mt-6">
-              <Link>
-                <FaTwitter className="bg-white text-4xl rounded-full text-black p-2" />
-              </Link>
-
-              <Link>
-                <FaFacebook className="bg-white text-4xl rounded-full text-black p-2" />
-              </Link>
-
-              <Link>
-                <FaLinkedinIn className="bg-white text-4xl rounded-full text-black p-2" />
-              </Link>
-
-              <Link>
-                <FaYoutube className="bg-white text-4xl rounded-full text-black p-2" />
-              </Link>
-
-              <Link>
-                <FaInstagram className="bg-white text-4xl rounded-full text-black p-2" />
-              </Link>
+            <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Twitter"
+              >
+                <FaTwitter className="rounded-full bg-white p-2 text-4xl text-black transition hover:bg-[#00DD00]" />
+              </a>
+              <a
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+              >
+                <FaFacebook className="rounded-full bg-white p-2 text-4xl text-black transition hover:bg-[#00DD00]" />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn className="rounded-full bg-white p-2 text-4xl text-black transition hover:bg-[#00DD00]" />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+              >
+                <FaYoutube className="rounded-full bg-white p-2 text-4xl text-black transition hover:bg-[#00DD00]" />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <FaInstagram className="rounded-full bg-white p-2 text-4xl text-black transition hover:bg-[#00DD00]" />
+              </a>
             </div>
           </div>
         </Flex>
 
         {/* Bottom Footer */}
-        <Flex className="flex-col lg:flex-row items-center justify-center lg:justify-between mt-16 lg:mt-[200px] gap-6">
-          <h4 className="text-white text-center">© 2024 Lime</h4>
+        <Flex className="mt-16 flex-col items-center justify-center gap-6 lg:mt-[200px] lg:flex-row lg:justify-between">
+          <h4 className="text-center text-white">© 2026 Lime</h4>
 
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-3 lg:gap-x-5 text-white underline text-sm text-center">
+          <ul className="flex flex-wrap justify-center gap-3 text-center text-sm text-white underline lg:justify-start lg:gap-x-5">
             <li>User Agreement</li>
             <li>Privacy Notice</li>
             <li>Data Request</li>
@@ -154,7 +208,7 @@ const Footer = () => {
           </ul>
         </Flex>
       </Container>
-    </div>
+    </footer>
   );
 };
 

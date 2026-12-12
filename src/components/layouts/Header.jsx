@@ -1,61 +1,66 @@
 import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
 import Container from "../Container";
 import Flex from "../Flex";
 import Images from "../Images";
 import logo from "/src/assets/logo.png";
 import langues from "/src/assets/langues.png";
-import { Link } from "react-router-dom";
 import Button from "../Button";
-import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { pathname } = useLocation();
+  const [prevPathname, setPrevPathname] = useState(pathname);
 
-useEffect(() => {
-  const handleScroll = () => {
-    const banner = document.getElementById("banner");
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (menuOpen) {
+      setMenuOpen(false);
+    }
+  }
 
-    if (!banner) return;
+  useEffect(() => {
+    const handleScroll = () => {
+      const banner = document.getElementById("banner");
+      if (banner) {
+        const bannerBottom = banner.getBoundingClientRect().bottom;
+        setIsScrolled(bannerBottom <= 80);
+      } else {
+        setIsScrolled(window.scrollY > 80);
+      }
+    };
 
-    const bannerBottom = banner.getBoundingClientRect().bottom;
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
-    setIsScrolled(bannerBottom <= 80);
-  };
-
-  window.addEventListener("scroll", handleScroll);
-  handleScroll();
-
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, []);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [pathname]);
 
   return (
     <div
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 z-50 w-full transition-all duration-500 ${
         isScrolled
-          ? "bg-[#1E1E1E] shadow-lg py-4"
+          ? "bg-[#1E1E1E] py-4 shadow-lg"
           : "bg-transparent pt-4 lg:pt-10"
       }`}
     >
       <Container>
-        {/* Top Header */}
         <Flex className="items-center justify-between">
-          {/* Logo */}
           <div className="flex items-center gap-x-4 lg:gap-x-6">
             <Link to="/">
               <Images srcImg={logo} />
             </Link>
-
-            <Link>
+            <button type="button" aria-label="Language">
               <Images srcImg={langues} />
-            </Link>
+            </button>
           </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:block ml-80">
-            <ul className="flex gap-x-6 text-sm text-white font-poppins">
+          <div className="ml-80 hidden lg:block">
+            <ul className="font-poppins flex gap-x-6 text-sm text-white">
               <li>
                 <Link to="/about-Us">About Us</Link>
               </li>
@@ -80,28 +85,26 @@ useEffect(() => {
             </ul>
           </div>
 
-          {/* Desktop Button */}
           <div className="hidden lg:block">
             <Button className="cursor-pointer" btnText="Download App" />
           </div>
 
-          {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-white text-4xl lg:hidden"
+            className="text-4xl text-white lg:hidden"
           >
             {menuOpen ? <HiOutlineX /> : <HiOutlineMenuAlt3 />}
           </button>
         </Flex>
 
-        {/* Mobile Menu */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ${
-            menuOpen ? "max-h-[500px] mt-5" : "max-h-0"
+          className={`overflow-hidden transition-all duration-300 lg:hidden ${
+            menuOpen ? "mt-5 max-h-[500px]" : "max-h-0"
           }`}
         >
-          <div className="bg-black/90 backdrop-blur-md rounded-xl p-6">
-            <ul className="flex flex-col gap-5 text-white font-poppins text-center">
+          <div className="rounded-xl bg-black/90 p-6 backdrop-blur-md">
+            <ul className="font-poppins flex flex-col gap-5 text-center text-white">
               <li>
                 <Link to="/about-Us">About Us</Link>
               </li>
@@ -125,9 +128,9 @@ useEffect(() => {
               </li>
             </ul>
 
-            <div className=" mt-6">
+            <div className="mt-6">
               <Button
-                className="text-center mx-auto w-40 cursor-pointer"
+                className="mx-auto w-40 cursor-pointer text-center"
                 btnText="Download App"
               />
             </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "../Button";
+import { Link } from "react-router-dom";
 
 const Banner = () => {
   return (
@@ -12,10 +13,12 @@ const Banner = () => {
       </h1>
 
       <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4 lg:block">
-        <Button
-          className="hover:bg-transparent duration-300 hover:text-white hover:border-white cursor-pointer sm:w-auto lg:inline-block"
-          btnText="Our cities"
-        />
+        <Link to={"/locations"}>
+          <Button
+            className="hover:bg-transparent duration-300 hover:text-white hover:border-white cursor-pointer sm:w-auto lg:inline-block"
+            btnText="Our cities"
+          />
+        </Link>
 
         <Button
           className="hover:bg-transparent duration-300 hover:text-white hover:border-white cursor-pointer sm:w-auto lg:inline-block lg:ml-4"
